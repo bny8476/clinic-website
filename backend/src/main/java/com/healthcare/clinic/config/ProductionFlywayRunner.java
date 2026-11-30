@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 import javax.sql.DataSource;
 
 @Component
+@org.springframework.context.annotation.Profile({"render", "prod", "production"})
 @RequiredArgsConstructor
 @Slf4j
 public class ProductionFlywayRunner implements ApplicationRunner {
