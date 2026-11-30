@@ -55,28 +55,10 @@ public class FlywayConfig {
                 .ignoreMigrationPatterns("*:missing", "*:ignored", "*:pending")
                 .load();
 
-        if (Boolean.parseBoolean(
-                env.getProperty("spring.flyway.enabled", "true"))) {
-
-            try (java.sql.Connection conn = clinicDataSource.getConnection();
-                 java.sql.Statement stmt = conn.createStatement()) {
-                if (conn.getMetaData().getURL().contains("jdbc:h2")) {
-                    stmt.execute("CREATE DOMAIN IF NOT EXISTS JSONB AS JSON");
-                    stmt.execute("CREATE DOMAIN IF NOT EXISTS TIMESTAMPTZ AS TIMESTAMP WITH TIME ZONE");
-                }
-            } catch (Exception e) {
-                logger.warn("H2 JSONB domain creation check: {}", e.getMessage());
-            }
-
-            migrateWithRetry(flyway, "clinic");
-        }
-
         return flyway;
     }
 
-
-
-    private void baselineIfNeeded(Flyway flyway, String label) {
+    public void baselineIfNeeded(Flyway flyway, String label) {
         try {
             flyway.baseline();
             logger.info("{} Flyway: baseline applied", label);
@@ -89,7 +71,7 @@ public class FlywayConfig {
         }
     }
 
-    private void migrateWithRetry(Flyway flyway, String dbName) {
+    public void migrateWithRetry(Flyway flyway, String dbName) {
 
         int maxAttempts = 5;
         long backoffMs = 2000;

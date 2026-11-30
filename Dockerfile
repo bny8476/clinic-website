@@ -16,9 +16,9 @@ RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 COPY --from=build --chown=appuser:appgroup /app/backend/target/*.jar app.jar
 USER appuser
 
-ENV PORT=8080
+ENV PORT=10000
 ENV MALLOC_ARENA_MAX=2
 ENV MALLOC_TRIM_THRESHOLD_=131072
-EXPOSE 8080
+EXPOSE 10000
 
-ENTRYPOINT ["sh", "-c", "exec java -Xms96m -Xmx200m -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=40m -XX:MaxDirectMemorySize=24m -Xss384k -XX:CICompilerCount=1 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError -Dspring.jmx.enabled=false -Djava.awt.headless=true -Dspring.profiles.active=render -Dserver.address=0.0.0.0 -Dserver.port=${PORT:-8080} -jar app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java -Xms96m -Xmx200m -XX:MaxMetaspaceSize=256m -XX:ReservedCodeCacheSize=40m -XX:MaxDirectMemorySize=24m -Xss384k -XX:CICompilerCount=1 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:+ExitOnOutOfMemoryError -Dspring.jmx.enabled=false -Djava.awt.headless=true -Dspring.profiles.active=render -Dserver.address=0.0.0.0 -Dserver.port=${PORT:-10000} -jar app.jar"]
