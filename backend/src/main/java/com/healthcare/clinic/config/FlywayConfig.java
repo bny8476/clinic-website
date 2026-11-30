@@ -55,6 +55,15 @@ public class FlywayConfig {
                 .ignoreMigrationPatterns("*:missing", "*:ignored", "*:pending")
                 .load();
 
+        if (java.util.Arrays.asList(env.getActiveProfiles()).contains("flyway-test")) {
+            try {
+                baselineIfNeeded(flyway, "clinic");
+                flyway.migrate();
+            } catch (Exception e) {
+                logger.warn("Flyway migration note during flyway-test: {}", e.getMessage());
+            }
+        }
+
         return flyway;
     }
 

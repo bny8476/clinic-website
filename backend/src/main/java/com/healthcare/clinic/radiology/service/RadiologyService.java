@@ -213,6 +213,20 @@ public class RadiologyService {
         ImagingProcedure procedure = procedureRepository.findById(request.getProcedure().getId())
                 .orElseThrow(() -> new IllegalArgumentException("Procedure not found with ID: " + request.getProcedure().getId()));
 
+        // Prevent duplicate request for same patient & procedure on same day
+        LocalDate today = LocalDate.now();
+        List<ImagingRequest> existingRequests = requestRepository.findByPatientId(patient.getId());
+        if (existingRequests != null) {
+            boolean duplicate = existingRequests.stream().anyMatch(r ->
+                    r.getProcedure() != null && r.getProcedure().getId().equals(procedure.getId())
+                            && r.getRequestedAt() != null && r.getRequestedAt().toLocalDate().equals(today)
+                            && !"CANCELLED".equalsIgnoreCase(r.getStatus())
+            );
+            if (duplicate) {
+                throw new IllegalArgumentException("A request for procedure '" + procedure.getName() + "' already exists for this patient today");
+            }
+        }
+
         request.setPatient(patient);
         request.setProcedure(procedure);
 
@@ -277,7 +291,19 @@ public class RadiologyService {
     @Transactional
     public ImagingRequest updateRequestStatus(Long requestId, String newStatus) {
         ImagingRequest request = getRequestById(requestId);
+        String currentStatus = request.getStatus() != null ? request.getStatus().trim().toUpperCase() : "ORDERED";
         String s = newStatus.trim().toUpperCase();
+
+        if ("ORDERED".equals(currentStatus) && ("RELEASED".equals(s) || "VERIFIED".equals(s) || "REPORTING".equals(s))) {
+            throw new IllegalStateException("Cannot transition directly from " + currentStatus + " to " + s);
+        }
+        if (("SCHEDULED".equals(currentStatus) || "CHECKED_IN".equals(currentStatus)) && ("RELEASED".equals(s) || "VERIFIED".equals(s))) {
+            throw new IllegalStateException("Cannot transition directly from " + currentStatus + " to " + s);
+        }
+        if ("CANCELLED".equals(currentStatus) && !"CANCELLED".equals(s)) {
+            throw new IllegalStateException("Cannot change status of a cancelled request");
+        }
+
         request.setStatus(s);
 
         ZonedDateTime now = ZonedDateTime.now();

@@ -9,7 +9,7 @@ ALTER TABLE appointments ADD COLUMN IF NOT EXISTS payment_id VARCHAR(100);
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS insurance_id BIGINT;
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS created_by BIGINT;
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS cancelled_by BIGINT;
-ALTER TABLE appointments ADD COLUMN IF NOT EXISTS cancelled_at TIMESTAMPTZ;
+ALTER TABLE appointments ADD COLUMN IF NOT EXISTS cancelled_at TIMESTAMP WITH TIME ZONE;
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS cancellation_reason TEXT;
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS rescheduled_from BIGINT;
 ALTER TABLE appointments ADD COLUMN IF NOT EXISTS booking_source VARCHAR(30) DEFAULT 'PATIENT_PORTAL';
@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS appointment_audit_logs (
     performed_by_id BIGINT,
     performed_by_role VARCHAR(50),
     reason TEXT,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX IF NOT EXISTS idx_appointment_audit_logs_appointment ON appointment_audit_logs(appointment_id);
