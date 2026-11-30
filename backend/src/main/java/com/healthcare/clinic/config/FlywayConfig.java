@@ -14,7 +14,7 @@ public class FlywayConfig {
     private static final org.slf4j.Logger logger =
             org.slf4j.LoggerFactory.getLogger(FlywayConfig.class);
 
-    @Bean
+    @Bean(name = "clinicFlyway")
     public Flyway clinicFlyway(
             @Qualifier("clinicDataSource") DataSource clinicDataSource,
             Environment env) {
