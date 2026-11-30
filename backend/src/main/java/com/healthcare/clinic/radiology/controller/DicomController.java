@@ -28,15 +28,6 @@ public class DicomController {
         return ResponseEntity.ok(metadata);
     }
 
-    @GetMapping("/study/request/{requestId}")
-    @PreAuthorize("hasAnyRole('RADIOLOGIST', 'DOCTOR', 'SUPER_ADMIN', 'PATIENT')")
-    public ResponseEntity<Map<String, Object>> getStudyMetadataByRequestId(
-            @PathVariable Long requestId,
-            @AuthenticationPrincipal UserPrincipal user,
-            HttpServletRequest request) {
-        Map<String, Object> metadata = dicomService.getStudyMetadataByRequestId(requestId, user, request.getRemoteAddr());
-        return ResponseEntity.ok(metadata);
-    }
     @PostMapping("/study/mock")
     @PreAuthorize("hasAnyRole('RADIOLOGIST', 'SUPER_ADMIN')")
     public ResponseEntity<?> createMockStudy(

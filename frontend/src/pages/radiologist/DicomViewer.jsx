@@ -282,17 +282,25 @@ export default function DicomViewer() {
     setIsDragging(false);
   };
 
-  // Mouse wheel scroll to scrub slices
-  const handleWheel = (e) => {
-    e.preventDefault();
-    if (e.deltaY < 0) {
-      // Scroll up -> next slice
-      setSliceIndex((prev) => (prev < activeSlices.length - 1 ? prev + 1 : 0));
-    } else {
-      // Scroll down -> previous slice
-      setSliceIndex((prev) => (prev > 0 ? prev - 1 : activeSlices.length - 1));
-    }
-  };
+  const viewportRef = useRef(null);
+
+  // Mouse wheel scroll to scrub slices (attached with passive: false to allow e.preventDefault())
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+    const onWheel = (e) => {
+      e.preventDefault();
+      if (e.deltaY < 0) {
+        // Scroll up -> next slice
+        setSliceIndex((prev) => (prev < activeSlices.length - 1 ? prev + 1 : 0));
+      } else {
+        // Scroll down -> previous slice
+        setSliceIndex((prev) => (prev > 0 ? prev - 1 : activeSlices.length - 1));
+      }
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [activeSlices.length]);
 
   // Export Screenshot Snapshot
   const handleExportSnapshot = () => {
@@ -479,8 +487,8 @@ export default function DicomViewer() {
 
         {/* ── CENTER PACS CANVAS VIEWPORT ── */}
         <main
+          ref={viewportRef}
           className="flex-1 flex flex-col bg-black relative overflow-hidden"
-          onWheel={handleWheel}
         >
           {/* Viewport Floating Interactive Toolbar */}
           <div className="h-11 bg-[#090D16]/90 backdrop-blur-md absolute top-0 w-full z-10 border-b border-slate-800/80 flex items-center justify-between px-3">

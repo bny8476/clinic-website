@@ -173,6 +173,7 @@ public class RadiologyController {
     }
 
     @GetMapping({"/dicom/study/request/{requestId}", "/v1/dicom/study/request/{requestId}"})
+    @PreAuthorize("hasAnyRole('RADIOLOGIST', 'DOCTOR', 'ADMIN', 'SUPER_ADMIN', 'PATIENT', 'TECHNICIAN')")
     public ResponseEntity<DicomStudyMetadataDto> getDicomStudyMetadata(@PathVariable Long requestId) {
         return ResponseEntity.ok(radiologyService.getDicomStudyMetadata(requestId));
     }
