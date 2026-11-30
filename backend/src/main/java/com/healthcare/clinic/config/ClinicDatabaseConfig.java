@@ -21,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
         basePackages = "com.healthcare.clinic",
         entityManagerFactoryRef = "clinicEntityManagerFactory",
         transactionManagerRef = "clinicTransactionManager",
+        bootstrapMode = org.springframework.data.repository.config.BootstrapMode.DEFERRED,
         nameGenerator = org.springframework.context.annotation.FullyQualifiedAnnotationBeanNameGenerator.class
 )
 public class ClinicDatabaseConfig {

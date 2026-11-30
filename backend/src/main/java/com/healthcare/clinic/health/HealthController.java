@@ -33,9 +33,6 @@ public class HealthController {
         response.put("service", "Elixir Health Care API");
         response.put("timestamp", ZonedDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
 
-        if (!READY.get()) {
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
-        }
         return ResponseEntity.ok(response);
     }
 }
