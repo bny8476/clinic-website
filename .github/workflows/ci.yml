@@ -21,8 +21,15 @@ jobs:
         cache: maven
         
     - name: Build and Test Backend
-      run: mvn -B test -Dspring.profiles.active=test
+      run: mvn -B -e test -Dspring.profiles.active=test
       working-directory: ./backend
+
+    - name: Upload Surefire reports
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: backend-surefire-reports
+        path: backend/target/surefire-reports/
 
   frontend-test:
     name: Frontend CI (React/Vite)

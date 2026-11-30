@@ -251,6 +251,13 @@ public class LabController {
         return ResponseEntity.ok(requestRepository.findAll(Sort.by(Sort.Direction.DESC, "requestedAt")));
     }
 
+    @GetMapping("/requests/{requestId}")
+    @PreAuthorize("hasAuthority('ROLE_LAB_TECH') or hasAuthority('ROLE_LAB_TECHNICIAN') or hasAuthority('ROLE_LAB') or hasAuthority('ROLE_PATHOLOGIST') or hasAuthority('ROLE_DOCTOR') or hasAuthority('ROLE_NURSE') or hasAuthority('ROLE_ADMIN') or hasAuthority('ROLE_SUPER_ADMIN') or hasAuthority('ROLE_PATIENT')")
+    public ResponseEntity<LabTestRequest> getRequestById(@PathVariable Long requestId) {
+        return ResponseEntity.ok(requestRepository.findById(requestId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Request not found")));
+    }
+
     @PutMapping("/requests/{requestId}/status")
     @PreAuthorize("hasRole('LAB_TECH') or hasRole('LAB_TECHNICIAN') or hasRole('LAB') or hasRole('PATHOLOGIST') or hasRole('SUPER_ADMIN') or hasRole('ADMIN') or hasRole('SYSTEM_ADMIN') or hasRole('NURSE')")
     @AuditableAction(module = "LABORATORY", action = "EDIT_STATUS", resourceType = "LabTestRequest", sensitivityLevel = "HIGH")
