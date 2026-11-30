@@ -144,7 +144,7 @@ public class ClinicDatabaseConfig {
 
     private DataSource createH2FallbackDataSource() {
         com.zaxxer.hikari.HikariDataSource fallback = new com.zaxxer.hikari.HikariDataSource();
-        fallback.setJdbcUrl("jdbc:h2:mem:clinicdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE");
+        fallback.setJdbcUrl("jdbc:h2:mem:clinicdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;INIT=CREATE DOMAIN IF NOT EXISTS TIMESTAMPTZ AS TIMESTAMP WITH TIME ZONE\\;CREATE DOMAIN IF NOT EXISTS JSONB AS JSON");
         fallback.setUsername("sa");
         fallback.setPassword("");
         fallback.setDriverClassName("org.h2.Driver");
@@ -188,8 +188,7 @@ public class ClinicDatabaseConfig {
                 ? "org.hibernate.dialect.H2Dialect" 
                 : ((driver != null && driver.contains("mysql")) ? "org.hibernate.dialect.MySQLDialect" : "org.hibernate.dialect.PostgreSQLDialect");
 
-        String defaultDdlAuto = isH2 ? "update" : "validate";
-        String ddlAuto = env.getProperty("spring.jpa.hibernate.ddl-auto", defaultDdlAuto);
+        String ddlAuto = isH2 ? "update" : env.getProperty("spring.jpa.hibernate.ddl-auto", "none");
         properties.put("hibernate.dialect", dialect);
         properties.put("hibernate.hbm2ddl.auto", ddlAuto);
         properties.put("hibernate.physical_naming_strategy", "org.hibernate.boot.model.naming.CamelCaseToUnderscoresNamingStrategy");

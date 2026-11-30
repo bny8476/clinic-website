@@ -41,7 +41,6 @@ public class LabDataSeeder implements CommandLineRunner {
     private final BranchRepository branchRepository;
 
     @Override
-    @Transactional
     public void run(String... args) throws Exception {
         try {
             log.info("LabDataSeeder: Checking laboratory sample data...");

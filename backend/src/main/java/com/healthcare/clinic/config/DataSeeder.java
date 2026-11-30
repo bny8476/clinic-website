@@ -28,7 +28,6 @@ import java.util.Set;
 @Component
 @RequiredArgsConstructor
 @Slf4j
-@Transactional
 public class DataSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
