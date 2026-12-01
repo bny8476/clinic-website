@@ -121,8 +121,8 @@ export default function PharmacyDashboard() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="relative min-w-[220px] sm:w-64">
+        <div className="flex items-center gap-3 flex-nowrap shrink-0">
+          <div className="relative w-56 sm:w-64">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -133,8 +133,8 @@ export default function PharmacyDashboard() {
             />
           </div>
 
-          <div className="flex items-center gap-2 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 shadow-2xs">
-            <Calendar className="w-4 h-4 text-blue-600" />
+          <div className="flex items-center gap-2 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 shadow-2xs whitespace-nowrap shrink-0">
+            <Calendar className="w-4 h-4 text-blue-600 shrink-0" />
             <span>{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</span>
           </div>
         </div>

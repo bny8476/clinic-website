@@ -640,14 +640,6 @@ export default function Insurance() {
             </button>
 
             <button
-              onClick={() => setIsCardModalOpen(true)}
-              className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition shadow-2xs cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0"
-            >
-              <CreditCard size={15} className="text-blue-600" />
-              <span>Digital Health Card</span>
-            </button>
-
-            <button
               onClick={() => navigate('/patient/billing')}
               className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition shadow-2xs cursor-pointer flex items-center gap-2 whitespace-nowrap shrink-0"
             >

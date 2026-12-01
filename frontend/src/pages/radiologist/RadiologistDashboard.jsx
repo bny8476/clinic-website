@@ -278,12 +278,7 @@ export default function RadiologistDashboard() {
             <Focus className="w-7 h-7 sm:w-8 sm:h-8" strokeWidth={2.2} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] font-extrabold text-blue-700 uppercase tracking-widest bg-blue-50 px-2.5 py-0.5 rounded-md border border-blue-100">
-                PACS & Diagnostic Imaging
-              </span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Radiology Workstation
             </h1>
             <p className="text-slate-500 mt-0.5 font-medium text-xs sm:text-sm">

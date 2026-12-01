@@ -234,9 +234,6 @@ const DoctorLabReports = () => {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-black text-slate-800">Lab Reports & Diagnostics</h1>
-              <span className="bg-blue-50 text-blue-700 text-xs font-black px-2.5 py-0.5 rounded-full border border-blue-200/60">
-                Live Feed
-              </span>
             </div>
             <p className="text-sm font-medium text-slate-500 mt-1">
               View, preview, and manage verified diagnostic laboratory reports in real time

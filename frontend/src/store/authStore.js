@@ -47,7 +47,7 @@ export const ROLE_DASHBOARDS = {
   ROLE_PHARMACIST: '/pharmacy/dashboard',
   PHARMACIST: '/pharmacy/dashboard',
   ROLE_PHARMACY_STAFF: '/pharmacy/dashboard',
-  ROLE_STOREKEEPER: '/pharmacy/dashboard',
+  ROLE_STOREKEEPER: '/pharmacy/storekeeper-dashboard',
   ROLE_LAB_TECH: '/lab/dashboard',
   ROLE_LAB_TECHNICIAN: '/lab/dashboard',
   ROLE_LAB: '/lab/dashboard',
@@ -143,13 +143,17 @@ export function getDefaultDashboardRoute(rawRoles = []) {
     return '/patient/dashboard';
   }
 
+  const normalizedUserRoles = roles.map(r => r.toUpperCase().replace(/^ROLE_/, ''));
+  if (normalizedUserRoles.includes('PHARMACIST') && normalizedUserRoles.includes('INVENTORY_MANAGER')) {
+    return '/pharmacy/storekeeper-dashboard';
+  }
+
   for (const pRole of ROLE_PRIORITY_ORDER) {
     if (roles.includes(pRole)) {
       return ROLE_DASHBOARDS[pRole] || '/patient/dashboard';
     }
   }
 
-  const normalizedUserRoles = roles.map(r => r.toUpperCase().replace(/^ROLE_/, ''));
   for (const pRole of ROLE_PRIORITY_ORDER) {
     const normPRole = pRole.toUpperCase().replace(/^ROLE_/, '');
     if (normalizedUserRoles.includes(normPRole)) {

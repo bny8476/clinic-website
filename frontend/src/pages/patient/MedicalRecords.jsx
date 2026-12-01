@@ -438,10 +438,6 @@ export default function MedicalRecords() {
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                   Electronic Health Records (EHR)
                 </h1>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 shadow-2xs">
-                  <ShieldCheck size={14} className="text-emerald-600" />
-                  HIPAA Compliant & Encrypted
-                </span>
               </div>
               <p className="text-sm font-medium text-slate-500 mt-1">
                 Access, search, preview, and download your consolidated clinical history, consultation notes, and diagnostics.
@@ -829,71 +825,120 @@ export default function MedicalRecords() {
             title="Official Clinical Record"
             size="lg"
           >
-            <div className="space-y-6 pt-1">
-              {/* Clinical EHR Header Badge */}
-              <div className="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <div>
-                  <span className="text-[10px] font-bold tracking-widest text-blue-300 uppercase block mb-1">
-                    METROPOLITAN HEALTH SYSTEM · EHR ARCHIVE
-                  </span>
-                  <h3 className="text-lg font-black tracking-tight">{selectedRecord.title}</h3>
-                </div>
-                <div className="text-right">
-                  <span className="text-xs font-mono font-bold text-slate-300 block">ID: {selectedRecord.id}</span>
-                  <span className="text-[11px] text-slate-400">
-                    {selectedRecord.createdAt ? format(new Date(selectedRecord.createdAt), 'MMMM dd, yyyy · hh:mm a') : 'Recent'}
-                  </span>
-                </div>
-              </div>
+            <div className="space-y-5 pt-1">
+              {/* Official Clinical Document Sheet */}
+              <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+                {/* Top Accent Bar */}
+                <div className="h-1.5 bg-gradient-to-r from-[#2864FF] via-blue-500 to-emerald-500" />
 
-              {/* Patient & Doctor Information Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2">Patient Information</p>
-                  <p className="text-sm font-extrabold text-slate-900">{user?.name || user?.username || 'Current Patient'}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">Patient ID: PAT-{user?.id || '88412'}</p>
-                  <p className="text-xs text-slate-500">Security Clearance: Verified & Authorized</p>
+                {/* Formal Clinic Letterhead */}
+                <div className="px-6 py-5 border-b border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50/60">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-black tracking-widest text-[#2864FF] uppercase">
+                        Elixir Health Care
+                      </span>
+                      <span className="text-slate-300">•</span>
+                      <span className="text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                        EHR Archive
+                      </span>
+                    </div>
+                    <h3 className="text-lg font-black text-slate-900 tracking-tight">
+                      {selectedRecord.title}
+                    </h3>
+                  </div>
+
+                  <div className="text-left sm:text-right shrink-0">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                      <ShieldCheck size={12} /> Verified Clinical Record
+                    </div>
+                    <p className="text-[11px] font-mono font-bold text-slate-600">
+                      REF: #{selectedRecord.id}
+                    </p>
+                    <p className="text-[11px] text-slate-500">
+                      {selectedRecord.createdAt ? format(new Date(selectedRecord.createdAt), 'MMM dd, yyyy · hh:mm a') : 'Recent'}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-wider mb-2">Attending Clinician / Source</p>
-                  <p className="text-sm font-extrabold text-slate-900">
-                    {selectedRecord.doctorName.startsWith('Dr.') ? selectedRecord.doctorName : `Dr. ${selectedRecord.doctorName}`}
-                  </p>
-                  <p className="text-xs text-slate-500 mt-0.5">Discipline: {selectedRecord.department}</p>
-                  <p className="text-xs text-slate-500">Verified by Medical Board</p>
-                </div>
-              </div>
-
-              {/* Clinical Notes & Observations */}
-              <div className="bg-white rounded-xl p-4 border border-slate-200 space-y-2">
-                <h4 className="text-xs font-black text-slate-400 uppercase tracking-wider">Clinical Notes & Observations</h4>
-                <p className="text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-sans">
-                  {selectedRecord.notes}
-                </p>
-              </div>
-
-              {/* Attached Document info if any */}
-              {selectedRecord.isUploadedDoc && (
-                <div className="flex items-center justify-between p-3.5 bg-blue-50/60 rounded-xl border border-blue-100">
-                  <div className="flex items-center gap-3">
-                    <FileIcon className="text-[#2864FF]" size={20} />
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">{selectedRecord.originalFilename || selectedRecord.title}</p>
-                      <p className="text-[11px] text-slate-500">{selectedRecord.fileSize || 'Attached File'}</p>
+                {/* Patient & Clinician Particulars */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-b border-slate-200">
+                  <div className="p-5 space-y-1.5">
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      Patient Particulars
+                    </p>
+                    <p className="text-sm font-extrabold text-slate-900">
+                      {user?.name || user?.username || 'Current Patient'}
+                    </p>
+                    <div className="text-xs text-slate-600 space-y-0.5 pt-0.5">
+                      <p><span className="font-semibold text-slate-500">Patient ID:</span> PAT-{user?.id || '88412'}</p>
+                      <p><span className="font-semibold text-slate-500">Record Type:</span> {selectedRecord.category || 'Clinical Consultation'}</p>
                     </div>
                   </div>
-                  <button
-                    onClick={() => handleDownloadDoc(selectedRecord)}
-                    className="px-3.5 py-1.5 rounded-lg bg-[#2864FF] text-white text-xs font-bold hover:bg-blue-600 transition shadow-2xs border-none cursor-pointer"
-                  >
-                    Download File
-                  </button>
+
+                  <div className="p-5 space-y-1.5">
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      Attending Clinician
+                    </p>
+                    <p className="text-sm font-extrabold text-slate-900">
+                      {selectedRecord.doctorName.startsWith('Dr.') ? selectedRecord.doctorName : `Dr. ${selectedRecord.doctorName}`}
+                    </p>
+                    <div className="text-xs text-slate-600 space-y-0.5 pt-0.5">
+                      <p><span className="font-semibold text-slate-500">Department:</span> {selectedRecord.department}</p>
+                      <p><span className="font-semibold text-slate-500">Authority:</span> Verified by Medical Board</p>
+                    </div>
+                  </div>
                 </div>
-              )}
+
+                {/* Clinical Notes & Observations */}
+                <div className="p-6 space-y-3">
+                  <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-widest">
+                    Clinical Notes &amp; Observations
+                  </h4>
+                  <div className="bg-slate-50/70 rounded-xl p-4 border-l-4 border-[#2864FF] text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-sans">
+                    {selectedRecord.notes}
+                  </div>
+                </div>
+
+                {/* Attached Document info if any */}
+                {selectedRecord.isUploadedDoc && (
+                  <div className="px-6 pb-5">
+                    <div className="flex items-center justify-between p-3.5 bg-blue-50/60 rounded-xl border border-blue-100">
+                      <div className="flex items-center gap-3">
+                        <FileIcon className="text-[#2864FF]" size={20} />
+                        <div>
+                          <p className="text-xs font-bold text-slate-900">{selectedRecord.originalFilename || selectedRecord.title}</p>
+                          <p className="text-[11px] text-slate-500">{selectedRecord.fileSize || 'Attached File'}</p>
+                        </div>
+                      </div>
+                      <button
+                        onClick={() => handleDownloadDoc(selectedRecord)}
+                        className="px-3.5 py-1.5 rounded-lg bg-[#2864FF] text-white text-xs font-bold hover:bg-blue-600 transition shadow-2xs border-none cursor-pointer"
+                      >
+                        Download File
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Official Signature & Verification Footer */}
+                <div className="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                  <div className="text-[11px] text-slate-500">
+                    <p className="font-semibold text-slate-600">Electronically Signed &amp; Authenticated</p>
+                    <p>This is an official electronic health record issued by Elixir Health Care.</p>
+                  </div>
+                  <div className="text-left sm:text-right">
+                    <div className="w-40 border-b border-slate-300 mb-1" />
+                    <p className="text-xs font-bold text-slate-800">
+                      {selectedRecord.doctorName.startsWith('Dr.') ? selectedRecord.doctorName : `Dr. ${selectedRecord.doctorName}`}
+                    </p>
+                    <p className="text-[10px] text-slate-500 uppercase tracking-wider">{selectedRecord.department}</p>
+                  </div>
+                </div>
+              </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-1 print:hidden">
                 <button
                   type="button"
                   onClick={() => setSelectedRecord(null)}

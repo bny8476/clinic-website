@@ -422,9 +422,6 @@ const SupportDashboard = () => {
               <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight leading-none">
                 Customer Support & Ticket Desk
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-[#2864FF] border border-blue-200">
-                Support Portal
-              </span>
             </div>
             <p className="text-xs text-slate-500 font-medium mt-1">
               Manage patient inquiries, support tickets, and chat threads in real time.

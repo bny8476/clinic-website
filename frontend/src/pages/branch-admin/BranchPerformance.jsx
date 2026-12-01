@@ -608,9 +608,6 @@ const BranchPerformance = () => {
                   Telemetry distribution across {timeRange.toUpperCase()} interval
                 </p>
               </div>
-              <span className="px-3 py-1 bg-blue-50 text-[#2160FF] text-[11px] font-bold rounded-full border border-blue-200">
-                Live Feed
-              </span>
             </div>
             <div className="p-4 sm:p-6 flex-1 min-h-[360px]">
               <ResponsiveContainer width="100%" height={340}>

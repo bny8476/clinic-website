@@ -209,16 +209,6 @@ const FinanceRefunds = () => {
             </div>
           </div>
 
-          <button 
-            onClick={() => { refetch(); toast.success('Refunds synchronized'); }}
-            disabled={isRefetching}
-            className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/90 shadow-2xs hover:text-blue-600 transition flex items-center gap-1.5 text-xs font-bold disabled:opacity-50"
-            title="Refresh refunds"
-          >
-            <RefreshCw className={`w-4 h-4 ${isRefetching ? 'animate-spin text-blue-600' : ''}`} />
-            <span className="hidden sm:inline">Sync</span>
-          </button>
-
           <button
             onClick={() => setIsModalOpen(true)}
             className="flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm shadow-blue-500/20"

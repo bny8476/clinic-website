@@ -379,15 +379,6 @@ export default function FinanceDashboard() {
             </div>
           </div>
 
-          <button 
-            onClick={handleRefreshAll}
-            className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/90 shadow-2xs hover:text-[#1557FF] transition flex items-center gap-1.5 text-xs font-bold cursor-pointer"
-            title="Refresh finance data"
-          >
-            <RefreshCw className={`w-4 h-4 ${isDashboardFetching ? 'animate-spin text-[#1557FF]' : ''}`} />
-            <span className="hidden sm:inline">Sync</span>
-          </button>
-
           <button
             onClick={() => setIsExpenseModalOpen(true)}
             className="flex items-center gap-2 bg-[#1557FF] hover:bg-blue-700 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm shadow-[#1557FF]/25 cursor-pointer"

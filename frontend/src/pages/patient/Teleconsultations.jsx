@@ -361,10 +361,6 @@ export default function Teleconsultations() {
                 <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                   Virtual Teleconsultations
                 </h1>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-700 border border-blue-200 shadow-2xs">
-                  <ShieldCheck size={14} className="text-blue-600" />
-                  Encrypted HD WebRTC
-                </span>
               </div>
               <p className="text-sm font-medium text-slate-500 mt-1">
                 Connect securely with certified medical specialists from anywhere. Manage bookings and join virtual consultation rooms.

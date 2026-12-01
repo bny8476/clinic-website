@@ -321,21 +321,10 @@ export default function PatientSupport() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200/80 pb-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-1.5">
-              <button
-                onClick={() => navigate('/patient/dashboard')}
-                className="hover:text-blue-600 transition flex items-center gap-1 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" /> Dashboard
-              </button>
-              <span>/</span>
               <span className="text-blue-600 font-bold">Help & Support</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-3">
               Help & Support Center
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                24/7 Desk Active
-              </span>
             </h1>
             <p className="text-sm text-slate-500 mt-1 max-w-2xl">
               Search verified clinic guides, explore frequent questions, or contact our dedicated patient care team.

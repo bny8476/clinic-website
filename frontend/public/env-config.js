@@ -8,7 +8,7 @@
 
   var apiUrl;
   if (isLocal) {
-    apiUrl = 'http://localhost:8080/api';
+    apiUrl = 'http://localhost:10000/api';
   } else if (isVercel) {
     apiUrl = renderBackend;
   } else if (origin) {

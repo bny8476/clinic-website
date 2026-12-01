@@ -561,9 +561,6 @@ export default function OrderMedicine() {
             <div>
               <div className="flex items-center gap-2.5">
                 <h1 className="text-[28px] font-extrabold text-slate-900 tracking-tight leading-none">Order Medicine</h1>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Direct Pharmacy Dispatch
-                </span>
               </div>
               <p className="text-slate-500 text-sm font-medium mt-1">
                 Authentic medicines dispensed by verified pharmacists right to your doorstep

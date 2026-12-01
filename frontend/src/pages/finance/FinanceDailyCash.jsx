@@ -197,16 +197,6 @@ const FinanceDailyCash = () => {
             </div>
           </div>
 
-          <button 
-            onClick={handleSyncAll}
-            disabled={isRefetchingSession}
-            className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/90 shadow-2xs hover:text-blue-600 transition flex items-center gap-1.5 text-xs font-bold disabled:opacity-50"
-            title="Refresh till data"
-          >
-            <RefreshCw className={`w-4 h-4 ${isRefetchingSession ? 'animate-spin text-blue-600' : ''}`} />
-            <span className="hidden sm:inline">Sync</span>
-          </button>
-
           {currentSession ? (
             <button
               onClick={() => { setModalType('CLOSE'); setAmount(''); setIsModalOpen(true); }}

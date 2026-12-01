@@ -253,9 +253,6 @@ const InvoicesList = () => {
               <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight font-finance">
                 Invoices & Institutional Billing
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-[#1557FF] border border-blue-200/60 uppercase tracking-wider">
-                Accounts Receivable Ledger
-              </span>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 font-medium mt-1">
               Patient consultations, pharmacy charge slips, diagnostics, and corporate TPA billing records

@@ -197,16 +197,6 @@ const FinancePayments = () => {
               </span>
             </div>
           </div>
-
-          <button 
-            onClick={() => { refetchPayments(); toast.success('Payments synced'); }}
-            disabled={isRefetchingPayments}
-            className="p-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-600 border border-slate-200/90 shadow-2xs hover:text-blue-600 transition flex items-center gap-1.5 text-xs font-bold disabled:opacity-50"
-            title="Refresh payments"
-          >
-            <RefreshCw className={`w-4 h-4 ${isRefetchingPayments ? 'animate-spin text-blue-600' : ''}`} />
-            <span className="hidden sm:inline">Sync</span>
-          </button>
         </div>
       </div>
 

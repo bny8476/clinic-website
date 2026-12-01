@@ -272,6 +272,9 @@ function AuthInitializer({ children }) {
 function App() {
   useEffect(() => {
     // Wake up backend (e.g., Render free tier) on app load
+    if (BASE_URL.includes('localhost') || BASE_URL.includes('127.0.0.1')) {
+      return;
+    }
     fetch(`${BASE_URL}/health`)
       .then(res => res.json())
       .catch(() => {
@@ -472,6 +475,7 @@ function App() {
                   <Route path="activities" element={<TaskManagement />} />
                   <Route path="op-queue" element={<NurseAssignedPatients />} />
                   <Route path="walk-in" element={<WalkInCheckIn />} />
+                  <Route path="workspace" element={<NurseWorkspace />} />
                   <Route path="workspace/:patientId" element={<NurseWorkspace />} />
                   {/* Previously missing nurse routes */}
                 </Route>

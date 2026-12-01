@@ -10,10 +10,10 @@ const rawUrl =
     (typeof window !== 'undefined' && window.__ENV__?.VITE_API_BASE_URL) ||
     import.meta.env.VITE_API_BASE_URL ||
     import.meta.env.VITE_API_URL ||
-    'http://localhost:8080/api';
+    'http://localhost:10000/api';
 
 const formatApiUrl = (url) => {
-    if (!url) return 'http://localhost:8080/api';
+    if (!url) return 'http://localhost:10000/api';
     let trimmed = url.trim();
     if (trimmed.endsWith('/')) {
         trimmed = trimmed.slice(0, -1);
