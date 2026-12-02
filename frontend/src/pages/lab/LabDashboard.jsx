@@ -112,7 +112,7 @@ const LabDashboard = () => {
             </button>
 
             <button
-              onClick={() => navigate('/doctor/lab-reports/upload')}
+              onClick={() => navigate('/lab/worklist')}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 transition-all shadow-2xs cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5 text-[#2160FF]" />

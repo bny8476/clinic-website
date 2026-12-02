@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import toast from 'react-hot-toast';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { axiosPrivate } from '../../api/axios';
 import {
@@ -31,7 +31,9 @@ import IncidentsTab from './workspace/IncidentsTab';
 import ChecklistsTab from './workspace/ChecklistsTab';
 
 const NurseWorkspace = () => {
-  const { patientId } = useParams();
+  const { patientId: paramPatientId } = useParams();
+  const [searchParams] = useSearchParams();
+  const patientId = paramPatientId || searchParams.get('patientId') || '1';
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState('notes');

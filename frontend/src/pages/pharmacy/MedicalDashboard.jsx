@@ -39,8 +39,8 @@ export default function MedicalDashboard() {
 
 
   const quickActions = [
-    { label: 'Pending Prescriptions', icon: Stethoscope, action: () => navigate('/pending-prescriptions'), color: 'text-primary', bg: 'bg-primary/10' },
-    { label: 'Patients Directory', icon: Users, action: () => navigate('/patients'), color: 'text-amber-500', bg: 'bg-amber-500/10' },
+    { label: 'Pending Prescriptions', icon: Stethoscope, action: () => navigate('/pharmacy/pending-prescriptions'), color: 'text-primary', bg: 'bg-primary/10' },
+    { label: 'Patients Directory', icon: Users, action: () => navigate('/pharmacy/patients'), color: 'text-amber-500', bg: 'bg-amber-500/10' },
   ];
   
 
@@ -81,7 +81,7 @@ export default function MedicalDashboard() {
             <p className="text-[var(--color-text-muted)] max-w-md mb-6">
               Review patient history, issue new prescriptions, and manage medical workflows directly from the navigation menu.
             </p>
-            <Button onClick={() => navigate('/patients')} variant="primary" icon={ArrowRight}>
+            <Button onClick={() => navigate('/pharmacy/patients')} variant="primary" icon={ArrowRight}>
               Browse Patients
             </Button>
           </Card>

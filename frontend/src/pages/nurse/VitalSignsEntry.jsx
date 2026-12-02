@@ -1,14 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import toast from 'react-hot-toast';
 import { useSearchParams } from 'react-router-dom';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { axiosPrivate } from '../../api/axios';
-import { AlertTriangle, HeartPulse, Heart, Stethoscope, Ruler, Scale, Droplet, Save, CheckCircle2 } from 'lucide-react';
+import { AlertTriangle, HeartPulse, Heart, Stethoscope, Ruler, Scale, Droplet, Save, CheckCircle2, User } from 'lucide-react';
 
 const VitalSignsEntry = () => {
   const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const patientIdFromUrl = searchParams.get('patientId') || '1';
+
+  const { data: patientsData = [] } = useQuery({
+    queryKey: ['patients-for-vitals'],
+    queryFn: async () => {
+      const res = await axiosPrivate.get('/patients');
+      return Array.isArray(res.data) ? res.data : (res.data?.content || res.data?.data || []);
+    },
+  });
   
   const [vitals, setVitals] = useState({
     patientId: patientIdFromUrl,
@@ -39,6 +47,10 @@ const VitalSignsEntry = () => {
         weightKg: vitals.weightKg,
         pulseBpm: vitals.heartRate,
         bloodPressure: `${vitals.systolicBp}/${vitals.diastolicBp}`,
+        spo2Percentage: vitals.spo2Percentage,
+        temperatureF: vitals.temperatureF,
+        respiratoryRate: vitals.respiratoryRate,
+        notes: vitals.notes,
       };
       return axiosPrivate.post(`/patients/${vitals.patientId}/vitals/record`, payload);
     },
@@ -100,6 +112,37 @@ const VitalSignsEntry = () => {
             </div>
           )}
 
+          {/* Patient Selector */}
+          <div className="mb-8">
+            <label className="block text-[14px] font-bold text-slate-900 mb-2">
+              Select Patient <span className="text-[#2160FF] font-medium">(Required)</span>
+            </label>
+            <div className="flex items-center h-[52px] border border-gray-200 rounded-xl overflow-hidden focus-within:border-[#2160FF] focus-within:ring-2 focus-within:ring-[#2160FF]/10 transition-all bg-white">
+              <div className="h-full w-[52px] bg-blue-50 flex items-center justify-center border-r border-blue-100 flex-shrink-0">
+                <User className="w-5 h-5 text-[#2160FF]" strokeWidth={2} />
+              </div>
+              <select
+                value={vitals.patientId}
+                onChange={e => setVitals({ ...vitals, patientId: e.target.value })}
+                className="flex-1 h-full px-4 text-[15px] font-medium text-slate-800 outline-none w-full bg-transparent cursor-pointer"
+              >
+                {patientsData.length === 0 ? (
+                  <option value={vitals.patientId}>Patient #{vitals.patientId}</option>
+                ) : (
+                  patientsData.map(p => {
+                    const name = p.fullName || p.name || `${p.firstName || ''} ${p.lastName || ''}`.trim() || `Patient #${p.id}`;
+                    const mrn = p.opNumber || p.mrn || `PAT-${p.id}`;
+                    return (
+                      <option key={p.id} value={String(p.id)}>
+                        {name} ({mrn})
+                      </option>
+                    );
+                  })
+                )}
+              </select>
+            </div>
+          </div>
+
           {/* Vitals Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6 mb-10">
             <InputGroup 
@@ -143,6 +186,20 @@ const VitalSignsEntry = () => {
               icon={Droplet} 
               value={vitals.spo2Percentage} 
               onChange={e => setVitals({ ...vitals, spo2Percentage: +e.target.value })} 
+            />
+            <InputGroup 
+              label="Temperature" 
+              unit="°F" 
+              icon={HeartPulse} 
+              value={vitals.temperatureF} 
+              onChange={e => setVitals({ ...vitals, temperatureF: +e.target.value })} 
+            />
+            <InputGroup 
+              label="Respiratory Rate" 
+              unit="/min" 
+              icon={Stethoscope} 
+              value={vitals.respiratoryRate} 
+              onChange={e => setVitals({ ...vitals, respiratoryRate: +e.target.value })} 
             />
           </div>
 

@@ -156,7 +156,10 @@ const PatientMonitoring = () => {
                   {vitals && (
                     <div className="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] font-semibold text-slate-400">
                       <span>Last updated: {new Date(vitals.recordedAt).toLocaleTimeString()}</span>
-                      <Link to={`/nurse/vitals?patientId=${patient.patientId}`} className="text-emerald-600 hover:underline">Update</Link>
+                      <div className="flex items-center gap-3">
+                        <Link to={`/nurse/workspace/${patient.patientId}`} className="text-blue-600 hover:underline">Chart</Link>
+                        <Link to={`/nurse/vitals?patientId=${patient.patientId}`} className="text-emerald-600 hover:underline">Update Vitals</Link>
+                      </div>
                     </div>
                   )}
                 </Card.Body>

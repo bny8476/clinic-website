@@ -515,10 +515,10 @@ const NurseDashboard = () => {
             <div className="flex items-center justify-between">
               <h3 className="font-black text-slate-900 text-sm">Next Appointment</h3>
               <button 
-                onClick={() => navigate('/doctor/calendar')}
+                onClick={() => navigate('/nurse/patients')}
                 className="text-[11px] font-bold text-blue-600 hover:text-blue-700 hover:underline"
               >
-                VIEW CALENDAR
+                VIEW PATIENTS
               </button>
             </div>
 

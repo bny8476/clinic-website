@@ -152,7 +152,7 @@ export default function BillingDashboard() {
           <div className="bg-white rounded-[24px] border border-gray-100 shadow-[0_2px_12px_-4px_rgba(0,0,0,0.04)] flex flex-col h-full overflow-hidden">
             <div className="px-6 py-5 border-b border-gray-100 flex items-center justify-between bg-white shrink-0">
               <h3 className="text-[15px] font-bold text-gray-900">Recent Transactions</h3>
-              <button onClick={() => navigate('/sales')} className="text-[13px] font-bold text-slate-500 hover:text-slate-700 flex items-center gap-1">
+              <button onClick={() => navigate('/pharmacy/pharmacy-sales')} className="text-[13px] font-bold text-slate-500 hover:text-slate-700 flex items-center gap-1">
                 View All <ArrowRight className="w-4 h-4" />
               </button>
             </div>

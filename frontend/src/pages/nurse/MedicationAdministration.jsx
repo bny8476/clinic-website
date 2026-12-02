@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
 import { axiosPrivate } from '../../api/axios';
-import { Pill, User, Clock, CheckCircle2, MoreVertical, Loader2 } from 'lucide-react';
+import { Pill, User, Clock, CheckCircle2, MoreVertical, Loader2, Search } from 'lucide-react';
 import logger from '../../utils/logger';
 
 const MedicationAdministration = () => {
   const [marList, setMarList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('ALL');
 
   const fetchMarList = async () => {
     try {
@@ -67,6 +69,35 @@ const MedicationAdministration = () => {
         )}
 
         {/* Main Content Card (Table) */}
+        {/* Search & Status Filter */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-5">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              placeholder="Search patient name, bed, or medication..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2160FF]/20 focus:border-[#2160FF]"
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            {['ALL', 'PENDING', 'GIVEN'].map(status => (
+              <button
+                key={status}
+                onClick={() => setStatusFilter(status)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  statusFilter === status
+                    ? 'bg-[#2160FF] text-white shadow-xs'
+                    : 'bg-white text-slate-600 border border-gray-200 hover:bg-slate-50'
+                }`}
+              >
+                {status === 'ALL' ? 'All' : status === 'PENDING' ? 'Pending' : 'Given'}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[800px]">
@@ -108,7 +139,12 @@ const MedicationAdministration = () => {
                       </div>
                     </td>
                   </tr>
-                ) : marList.length === 0 ? (
+                ) : marList.filter(item => {
+                  const matchesStatus = statusFilter === 'ALL' || (item.status || 'PENDING').toUpperCase() === statusFilter;
+                  const q = searchTerm.toLowerCase();
+                  const matchesSearch = !q || (item.patientName || '').toLowerCase().includes(q) || (item.medicationName || '').toLowerCase().includes(q) || (item.bedNumber || '').toLowerCase().includes(q);
+                  return matchesStatus && matchesSearch;
+                }).length === 0 ? (
                   <tr>
                     <td colSpan="5" className="py-20">
                       <div className="flex flex-col items-center justify-center text-center">
@@ -146,7 +182,12 @@ const MedicationAdministration = () => {
                     </td>
                   </tr>
                 ) : (
-                  marList.map((m, index) => (
+                  marList.filter(item => {
+                    const matchesStatus = statusFilter === 'ALL' || (item.status || 'PENDING').toUpperCase() === statusFilter;
+                    const q = searchTerm.toLowerCase();
+                    const matchesSearch = !q || (item.patientName || '').toLowerCase().includes(q) || (item.medicationName || '').toLowerCase().includes(q) || (item.bedNumber || '').toLowerCase().includes(q);
+                    return matchesStatus && matchesSearch;
+                  }).map((m, index) => (
                     <tr key={m.id} className="border-b border-gray-50 last:border-0 hover:bg-gray-50/50 transition-colors">
                       <td className="py-5 px-6">
                         <div className="font-extrabold text-slate-900 text-[15px]">{m.patientName}</div>
